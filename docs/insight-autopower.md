@@ -23,3 +23,14 @@ Insight AutoPower automates Windows power management actions (Shutdown, Restart,
 ## Support
 - Product Page: [https://software.insight-ye.com/software/insight-autopower](https://software.insight-ye.com/software/insight-autopower)
 - Email: [info@insight-ye.com](mailto:info@insight-ye.com)
+
+## Troubleshooting
+- If the program does not start, install Microsoft .NET 10 Desktop Runtime (x64). This release is framework-dependent.
+- Check Windows power settings before relying on Sleep or Hibernate. Availability depends on the device configuration.
+- Cancel a schedule before testing another action. Save open documents before any shutdown or restart.
+
+## Privacy and licensing
+The published repository identifies this release as freeware for personal and internal business productivity use. Review the product's bundled license for its full terms. This guide does not certify a complete network or telemetry audit.
+
+## Release history
+- 1.0.0: published Windows installer and portable package. These two downloads have separate checksums.
