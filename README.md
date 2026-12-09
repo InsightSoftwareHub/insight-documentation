@@ -25,3 +25,10 @@ Compare the output hash against the `SHA256SUMS.txt` attached to each official G
 - **Official Website:** [https://software.insight-ye.com/](https://software.insight-ye.com/)
 - **Arabic Portal:** [https://software.insight-ye.com/ar](https://software.insight-ye.com/ar)
 - **Support Email:** [info@insight-ye.com](mailto:info@insight-ye.com)
+
+## Release maintenance and held candidates
+
+- [Maintenance, acceptance gates and rollback](docs/maintenance-and-release.md)
+- [Font Suite Core 2.1.0 candidate limitations](docs/insight-font-suite-core.md) — held for runtime acceptance and publication approval.
+
+A published GitHub APK is separate from Google Play availability. The Android website catalog remains pending production approval. Historical runtime results are identified by their original artifact hash; a new local build is not automatically an approved update.
