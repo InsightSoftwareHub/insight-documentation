@@ -3,7 +3,7 @@
 **Package ID:** `com.insightsoftware.insightplayer` · **Android:** 8.0+ (API 26–35) · **License:** Freeware
 
 ## Overview
-Insight Player (Android) is an offline-first audio and video player featuring 8D spatial audio controls and a Jetpack Compose interface with zero cloud telemetry.
+Insight Player (Android) is an offline-first audio and video player featuring 8D spatial audio controls and a Jetpack Compose interface.
 
 ## Installation (Signed Release APK)
 1. Download `InsightPlayer-v1.2.0-8D-English-Art.apk` from the [official release](https://github.com/InsightSoftwareHub/insight-android-releases/releases/tag/insight-player-v1.2.0).
@@ -22,3 +22,16 @@ Insight Player (Android) is an offline-first audio and video player featuring 8D
 
 ## Support
 - Email: [info@insight-ye.com](mailto:info@insight-ye.com)
+
+## Requirements and troubleshooting
+- Minimum Android version is Android 8.0 (API 26). The published APK targets API 35; this is distinct from current Google Play submission eligibility.
+- If installation reports a signature conflict, stop and contact support. Do not uninstall an existing version or discard its data merely to bypass an incompatible signing certificate.
+- If no media appears, review the application's media permissions in Android settings and confirm supported local files are present.
+- Never disable Google Play Protect to install this application.
+
+## Privacy and distribution
+Media permissions support access to the local audio/video library. The APK also declares foreground media playback, notifications, wake lock, audio settings and Bluetooth-related permissions; a complete Google Play Data Safety declaration still requires a code/SDK and data-flow review. Local playback does not by itself establish that no data is collected.
+
+## Release history
+- 1.2.0 (versionCode 3): official signed GitHub APK.
+- The handover records clean installation, a 1.1.0 to 1.2.0 upgrade and launch on an Android device. The unchanged 1.2.0 checksum and release certificate were independently rechecked on 2026-12-10.
