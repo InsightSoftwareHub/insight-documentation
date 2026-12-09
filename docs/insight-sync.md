@@ -17,9 +17,21 @@ INSIGHT SYNC Pro provides local-first folder synchronization, backup mirroring, 
 3. Review file differences and execute synchronization.
 
 ## Licensing, Updating & Uninstalling
-- **Licensing:** Trial mode is built in; perpetual offline activation is managed via [software.insight-ye.com/pricing](https://software.insight-ye.com/pricing).
+- **Licensing:** Trial mode is built in; activation information is available at [software.insight-ye.com/pricing](https://software.insight-ye.com/pricing).
 - **Uninstall:** Open *Windows Settings → Apps → Installed apps → INSIGHT SYNC Pro → Uninstall*.
 
 ## Support
 - Product Page: [https://software.insight-ye.com/software/insight-sync](https://software.insight-ye.com/software/insight-sync)
 - Email: [info@insight-ye.com](mailto:info@insight-ye.com)
+
+## Requirements and troubleshooting
+Use the published Windows x64 installer. Confirm that the source and destination are accessible and that you have permission to write to the destination. Test a synchronization job using disposable folders before selecting important data. Mirror operations may remove destination content according to the chosen mode; inspect the preview first.
+
+## Updates
+Close the application, preserve your task configuration and backups, then install an approved newer release. Keep the previous installer until the update has been checked. Do not change activation data or purchase another license merely to test an update.
+
+## Privacy
+This guide documents local folder synchronization. Follow the application's actual activation flow for license checks. No claim is made here that all licensing operations are offline or that a full network audit has been completed.
+
+## Release history
+- 2.1.7: official published installer; SHA-256 above matches GitHub release metadata.
