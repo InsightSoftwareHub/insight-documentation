@@ -1,0 +1,40 @@
+name: Verify clean Netlify preview anonymously
+on:
+  push:
+    paths:
+      - .github/workflows/verify-clean-netlify-preview.yml
+  workflow_dispatch:
+permissions: {}
+jobs:
+  anonymous-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe only the existing clean preview
+        id: probe
+        shell: python
+        run: |
+          import os, urllib.request, urllib.error, urllib.parse, hashlib
+          url = "https://insight-ecosystem-public-preview-20261210.netlify.app/"
+          status = "NETWORK_ERROR"
+          public = "false"
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "INSIGHT-Anonymous-Preview-Acceptance"})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  body = response.read(1500000)
+                  status = str(response.status)
+                  host = urllib.parse.urlparse(response.url).hostname
+                  text = body.decode("utf-8", errors="replace").lower()
+                  public = str(response.status == 200 and host == "insight-ecosystem-public-preview-20261210.netlify.app" and "insight" in text and "log in to netlify" not in text).lower()
+                  print("Response SHA256:", hashlib.sha256(body).hexdigest())
+          except urllib.error.HTTPError as exc:
+              status = str(exc.code)
+          except Exception as exc:
+              print("Network failure type:", type(exc).__name__)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("status=" + status + "\npublic=" + public + "\n")
+          print("Anonymous HTTP:", status, "Public INSIGHT page:", public)
+      - name: Anonymous HTTP ${{ steps.probe.outputs.status }} public=${{ steps.probe.outputs.public }}
+        env:
+          PUBLIC: ${{ steps.probe.outputs.public }}
+        run: test "$PUBLIC" = "true"
