@@ -38,3 +38,5 @@ jobs:
         env:
           PUBLIC: ${{ steps.probe.outputs.public }}
         run: test "$PUBLIC" = "true"
+
+# Recheck after owner set Production Public and Deploy Previews Private, 2026-12-12.
