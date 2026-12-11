@@ -8,35 +8,49 @@ permissions: {}
 jobs:
   anonymous-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Probe only the existing clean preview
+      - name: Check public pages and build identity without credentials
         id: probe
         shell: python
         run: |
-          import os, urllib.request, urllib.error, urllib.parse, hashlib
-          url = "https://insight-ecosystem-public-preview-20261210.netlify.app/"
-          status = "NETWORK_ERROR"
-          public = "false"
-          try:
-              req = urllib.request.Request(url, headers={"User-Agent": "INSIGHT-Anonymous-Preview-Acceptance"})
-              with urllib.request.urlopen(req, timeout=25) as response:
-                  body = response.read(1500000)
-                  status = str(response.status)
-                  host = urllib.parse.urlparse(response.url).hostname
-                  text = body.decode("utf-8", errors="replace").lower()
-                  public = str(response.status == 200 and host == "insight-ecosystem-public-preview-20261210.netlify.app" and "insight" in text and "log in to netlify" not in text).lower()
-                  print("Response SHA256:", hashlib.sha256(body).hexdigest())
-          except urllib.error.HTTPError as exc:
-              status = str(exc.code)
-          except Exception as exc:
-              print("Network failure type:", type(exc).__name__)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("status=" + status + "\npublic=" + public + "\n")
-          print("Anonymous HTTP:", status, "Public INSIGHT page:", public)
-      - name: Anonymous HTTP ${{ steps.probe.outputs.status }} public=${{ steps.probe.outputs.public }}
+          import os,urllib.request,urllib.error,json,re,concurrent.futures
+          base="https://insight-ecosystem-public-preview-20261210.netlify.app"
+          expected="a1f88e244785d0e9953fd0f17075533e8f82e0b6"
+          paths=["/","/ar","/software","/ar/software","/pricing","/ar/pricing","/android","/ar/android"]
+          slugs=["insight-player-android","insight-duplicate-android","insight-speedflow-android","insight-downloader","awos-chess","mushaf-al-tebyan"]
+          paths += [prefix+s for s in slugs for prefix in ["/android/","/ar/android/"]]
+          paths += [prefix+s for s in ["insight-autopower","insight-sync","insight-player"] for prefix in ["/software/","/ar/software/"]]
+          def get(path):
+           try:
+            with urllib.request.urlopen(base+path,timeout=25) as r:
+             text=r.read(1800000).decode("utf-8",errors="replace")
+             return r.status,text
+           except urllib.error.HTTPError as e:return e.code,""
+           except Exception:return 0,""
+          status,body=get("/__build.json")
+          try:actual=json.loads(body).get("commit","UNKNOWN")
+          except Exception:actual="UNAVAILABLE"
+          print("Published commit:",actual)
+          rows=[]
+          def page(path):
+           status,text=get(path)
+           ar=path=="/ar" or path.startswith("/ar/")
+           ok=status==200 and bool(re.search(r'<html[^>]*lang="'+("ar" if ar else "en")+'"',text))
+           if ar:ok=ok and bool(re.search(r'<html[^>]*dir="rtl"',text))
+           secret=bool(re.search(r"-----BEGIN (?:RSA |EC )?PRIVATE KEY-----",text))
+           return {"path":path,"http":status,"locale_ok":ok,"private_key_marker":secret}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:rows=list(pool.map(page,paths))
+          for row in rows:print(json.dumps(row))
+          passed=sum(x["locale_ok"] and not x["private_key_marker"] for x in rows)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+           f.write("passed="+str(passed)+"\ntotal="+str(len(rows))+"\ncommit="+actual+"\nmatch="+str(actual==expected).lower()+"\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+           f.write("Public commit: "+actual+"\n\n"+str(passed)+"/"+str(len(rows))+" public locale checks. Generic PEM scan only; not exhaustive secret acceptance.\n")
+          
+      - name: Public pages ${{ steps.probe.outputs.passed }}/${{ steps.probe.outputs.total }} commit=${{ steps.probe.outputs.commit }}
         env:
-          PUBLIC: ${{ steps.probe.outputs.public }}
-        run: test "$PUBLIC" = "true"
-
-# Recheck after owner set Production Public and Deploy Previews Private, 2026-12-12.
+          PASSED: ${{ steps.probe.outputs.passed }}
+          TOTAL: ${{ steps.probe.outputs.total }}
+          MATCH: ${{ steps.probe.outputs.match }}
+        run: test "$PASSED" = "$TOTAL" && test "$MATCH" = "true"
