@@ -6,36 +6,51 @@ on:
   workflow_dispatch:
 permissions: {}
 jobs:
-  downloads:
+  anonymous-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
-      - name: Verify versioned assets without downloading binaries
-        id: assets
+      - name: Check public pages and build identity without credentials
+        id: probe
         shell: python
         run: |
-          import os,json,urllib.request,urllib.error,urllib.parse,concurrent.futures
-          assets=json.loads("[{\"product\":\"insight-secure-vault\",\"version\":\"v1.2.5 (Pre-release)\",\"type\":\"installer\",\"filename\":\"INSIGHT_Secure_Vault_Setup_v1.2.5_Free.exe\",\"bytes\":9891286,\"sha256\":\"9c129636585f725db821d361691578ec5103940a75cdb01bef28faa85775f2ea\",\"url\":\"https://github.com/alarifi/insight-secure-vault/releases/download/v1.2.5/INSIGHT_Secure_Vault_Setup_v1.2.5_Free.exe\",\"publishedAt\":\"2026-11-03T00:37:28Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-similar-folder-finder\",\"version\":\"v1.6.0\",\"type\":\"installer\",\"filename\":\"Insight_Similar_Folder_Finder_v1.6.0_Setup.exe\",\"bytes\":49244951,\"sha256\":\"a2fd60b2201750b02ea48dd8526c1b5121b88b202f6dd32dde3c3065535492df\",\"url\":\"https://github.com/alarifi/insight-similar-folder-finder/releases/download/v1.6.0/Insight_Similar_Folder_Finder_v1.6.0_Setup.exe\",\"publishedAt\":\"2026-10-22T05:38:35Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-similar-folder-finder\",\"version\":\"v1.6.0\",\"type\":\"portable\",\"filename\":\"Insight_Similar_Folder_Finder_v1.6.0_Portable.zip\",\"bytes\":62711552,\"sha256\":\"8a0fe7c2bcd1cadd3119c78d2e7922d9763f21a4dedf0ff1485c5b2114cac1f0\",\"url\":\"https://github.com/alarifi/insight-similar-folder-finder/releases/download/v1.6.0/Insight_Similar_Folder_Finder_v1.6.0_Portable.zip\",\"publishedAt\":\"2026-10-22T05:38:35Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-player\",\"version\":\"v2.0.0\",\"type\":\"installer\",\"filename\":\"InsightPlayer_Setup_v2.0.exe\",\"bytes\":55900402,\"sha256\":\"3d9f42837641f06ef4e8699331abf546dda55d70d08d3716a016c739aca1e823\",\"url\":\"https://github.com/alarifi/Insight-Player/releases/download/v2.0/InsightPlayer_Setup_v2.0.exe\",\"publishedAt\":\"2026-10-31T00:46:52Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-sync\",\"version\":\"v2.1.7\",\"type\":\"installer\",\"filename\":\"INSIGHT_SYNC_Setup_v2.1.7.exe\",\"bytes\":4810312,\"sha256\":\"81c8203814dc9d6d1116fb32db7f8068bb3d88b68768bc142fb0f76d1f66c914\",\"url\":\"https://github.com/alarifi/insight-sync/releases/download/v2.1.7/INSIGHT_SYNC_Setup_v2.1.7.exe\",\"publishedAt\":\"2026-11-02T22:40:50Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-speedflow\",\"version\":\"v1.12\",\"type\":\"installer\",\"filename\":\"Insight_Speed_Flow_Setup_1.12.exe\",\"bytes\":28475074,\"sha256\":\"7f2b4799a977f86cbddbae33f2f009b7442e0bfd754201a569e27099c327f5af\",\"url\":\"https://github.com/alarifi/insight-speedflow/releases/download/v1.12/Insight_Speed_Flow_Setup_1.12.exe\",\"publishedAt\":\"2026-10-22T05:02:43Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-speedflow\",\"version\":\"v1.12\",\"type\":\"portable\",\"filename\":\"Insight_SpeedFlow_Portable_1.12.zip\",\"bytes\":35549438,\"sha256\":\"6927fe6aa7bcee6918d5ea9f55be9b2b8536652976a3225d336642283454108d\",\"url\":\"https://github.com/alarifi/insight-speedflow/releases/download/v1.12/Insight_SpeedFlow_Portable_1.12.zip\",\"publishedAt\":\"2026-10-22T05:02:43Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-autopower\",\"version\":\"v1.0.0\",\"type\":\"installer\",\"filename\":\"InsightAutoPower_Setup_v1.0.0.exe\",\"bytes\":4685716,\"sha256\":\"7945587aff62cc81ed20d203f33e6059cb50ecf661be135d0cd51346bfe40391\",\"url\":\"https://github.com/alarifi/InsightAutoPower/releases/download/v1.0.0/InsightAutoPower_Setup_v1.0.0.exe\",\"publishedAt\":\"2026-10-18T04:18:38Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-autopower\",\"version\":\"v1.0.0\",\"type\":\"portable\",\"filename\":\"InsightAutoPower_Portable_v1.0.0.zip\",\"bytes\":2164086,\"sha256\":\"30bf626dd048a706df4caa793a49b5f87dae79cfa54ca1f36e67dee7d1d07c3a\",\"url\":\"https://github.com/alarifi/InsightAutoPower/releases/download/v1.0.0/InsightAutoPower_Portable_v1.0.0.zip\",\"publishedAt\":\"2026-10-18T04:18:38Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-audio-studio\",\"version\":\"v1.0.0\",\"type\":\"installer\",\"filename\":\"InsightAudioStudio_Setup.exe\",\"bytes\":154156143,\"sha256\":\"5908dcfe6ccae4d6e76e82de7c16d3dba292f3013695bf40293bbb143aa6c284\",\"url\":\"https://github.com/alarifi/Insight-Audio-Studio/releases/download/v1.0.0/InsightAudioStudio_Setup.exe\",\"publishedAt\":\"2026-11-27T21:21:53Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-folder-change\",\"version\":\"v1.13\",\"type\":\"portable\",\"filename\":\"Insight-Folder-Icon-v1.13-Windows.zip\",\"bytes\":1521368,\"sha256\":\"503efe428a92c3642617407f0a1cf5932dd767d0197c41ba1863e2511826fe84\",\"url\":\"https://github.com/alarifi/Insight-Folder-Icon/releases/download/v1.13/Insight-Folder-Icon-v1.13-Windows.zip\",\"publishedAt\":\"2026-10-18T02:21:13Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-cleaner\",\"version\":\"v1.0.0\",\"type\":\"installer\",\"filename\":\"InsightCleaner_Setup_v1.0.0.exe\",\"bytes\":4819587,\"sha256\":\"7a81e4ad968125072a8bb888db4a7bd9b51fbd313db1e074c05f5598f170d6fb\",\"url\":\"https://github.com/alarifi/insight-cleanner/releases/download/v1.0.0/InsightCleaner_Setup_v1.0.0.exe\",\"publishedAt\":\"2026-10-27T03:25:48Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-cleaner\",\"version\":\"v1.0.0\",\"type\":\"portable\",\"filename\":\"InsightCleaner_Portable_v1.0.0.zip\",\"bytes\":3394043,\"sha256\":\"de8e8647fffa9e29209f2dc9d780b5797ae238869e023515689aa329c00cd5c3\",\"url\":\"https://github.com/alarifi/insight-cleanner/releases/download/v1.0.0/InsightCleaner_Portable_v1.0.0.zip\",\"publishedAt\":\"2026-10-27T03:25:48Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-hotkey\",\"version\":\"v1.0.0\",\"type\":\"installer\",\"filename\":\"InsightHotKey_Setup_v1.0.0_x64.exe\",\"bytes\":2734345,\"sha256\":\"0f7db8f8f3bfb992260ae0981e552a32e01b3dc82d699d4272d7e5826c1c81ef\",\"url\":\"https://github.com/alarifi/Insight-Hot-Key/releases/download/v1.0.0/InsightHotKey_Setup_v1.0.0_x64.exe\",\"publishedAt\":\"2026-11-23T00:00:00Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-hotkey\",\"version\":\"v1.0.0\",\"type\":\"portable\",\"filename\":\"InsightHotKey_v1.0.0_Portable.zip\",\"bytes\":441941,\"sha256\":\"57e505a8a468fe039d4cc6ee5e830c1b704dd1428385cb6f212a59eea8d4aad4\",\"url\":\"https://github.com/alarifi/Insight-Hot-Key/releases/download/v1.0.0/InsightHotKey_v1.0.0_Portable.zip\",\"publishedAt\":\"2026-11-23T00:00:00Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-screen-recorder\",\"version\":\"v1.6.4\",\"type\":\"installer\",\"filename\":\"InsightScreenRecorder_Setup_1.6.4_x64.exe\",\"bytes\":106991416,\"sha256\":\"c1e112af3a92c84494339b658159cabd02e060d11c93653b455e9d5c6964a157\",\"url\":\"https://github.com/alarifi/Insight-Screen-Recorder/releases/download/v1.6.4/InsightScreenRecorder_Setup_1.6.4_x64.exe\",\"publishedAt\":\"2026-11-23T00:00:00Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-screen-recorder\",\"version\":\"v1.6.4\",\"type\":\"portable\",\"filename\":\"InsightScreenRecorder_Win_x64.zip\",\"bytes\":146263463,\"sha256\":\"f898339b8a441f41aebf077b68399d425f45bcd2d45e2499632888b8d9fdd57a\",\"url\":\"https://github.com/alarifi/Insight-Screen-Recorder/releases/download/v1.6.4/InsightScreenRecorder_Win_x64.zip\",\"publishedAt\":\"2026-11-23T00:00:00Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-data-recovery\",\"version\":\"v2.0.0\",\"type\":\"installer\",\"filename\":\"Setup_InsightRecovery_Pro_v2.0.0.exe\",\"bytes\":58421060,\"sha256\":\"967aea71caba206a9861d783f8f5a26ef4e6d288b1d315bf2f2779f0cb165a29\",\"url\":\"https://github.com/alarifi/insight-data-recovery/releases/download/v2.0.0/Setup_InsightRecovery_Pro_v2.0.0.exe\",\"publishedAt\":\"2026-11-24T00:00:00Z\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"},{\"product\":\"insight-player-android\",\"version\":\"v1.2.0\",\"type\":\"apk\",\"filename\":\"InsightPlayer-v1.2.0-8D-English-Art.apk\",\"bytes\":1594930,\"sha256\":\"8451EF039FDFF393E9ABCDB4774849F067579CBAD782D905777276EF7B760F1A\",\"url\":\"https://github.com/InsightSoftwareHub/insight-android-releases/releases/download/insight-player-v1.2.0/InsightPlayer-v1.2.0-8D-English-Art.apk\",\"host\":\"GitHub Releases\",\"network_acceptance\":\"PENDING_DNS_CONNECTIVITY\"}]")
-          def check(a):
+          import os,urllib.request,urllib.error,json,re,concurrent.futures
+          base="https://insight-ecosystem-public-preview-20261210.netlify.app"
+          expected="d7c96715aa427af0552f4b4aa3bc027aaa925b75"
+          paths=["/","/ar","/software","/ar/software","/pricing","/ar/pricing","/android","/ar/android"]
+          slugs=["insight-player-android","insight-duplicate-android","insight-speedflow-android","insight-downloader","awos-chess","mushaf-al-tebyan"]
+          paths += [prefix+s for s in slugs for prefix in ["/android/","/ar/android/"]]
+          paths += [prefix+s for s in ["insight-autopower","insight-sync","insight-player"] for prefix in ["/software/","/ar/software/"]]
+          def get(path):
            try:
-            parts=urllib.parse.urlparse(a["url"]).path.split("/")
-            repo="/".join(parts[1:3]);tag=parts[5]
-            req=urllib.request.Request("https://api.github.com/repos/"+repo+"/releases/tags/"+urllib.parse.quote(tag,safe=""),headers={"User-Agent":"INSIGHT-Acceptance"})
-            with urllib.request.urlopen(req,timeout=25) as r:d=json.load(r)
-            m=next(x for x in d["assets"] if x["name"]==a["filename"])
-            identity=not d["draft"] and m["size"]==a["bytes"] and m.get("digest","").lower()=="sha256:"+a["sha256"].lower()
-            req=urllib.request.Request(a["url"],method="HEAD",headers={"User-Agent":"INSIGHT-Acceptance"})
-            with urllib.request.urlopen(req,timeout=30) as r:ok=r.status==200
-            return identity and ok
-           except Exception as e:
-            print(a["product"],a["type"],type(e).__name__)
-            return False
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as p:ok=sum(p.map(check,assets))
-          print("Download metadata and anonymous HEAD:",ok,"/",len(assets))
-          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("passed="+str(ok)+"\ntotal="+str(len(assets))+"\n")
+            with urllib.request.urlopen(base+path,timeout=25) as r:
+             text=r.read(1800000).decode("utf-8",errors="replace")
+             return r.status,text
+           except urllib.error.HTTPError as e:return e.code,""
+           except Exception:return 0,""
+          status,body=get("/__build.json")
+          try:actual=json.loads(body).get("commit","UNKNOWN")
+          except Exception:actual="UNAVAILABLE"
+          print("Published commit:",actual)
+          rows=[]
+          def page(path):
+           status,text=get(path)
+           ar=path=="/ar" or path.startswith("/ar/")
+           ok=status==200 and bool(re.search(r'<html[^>]*lang="'+("ar" if ar else "en")+'"',text))
+           if ar:ok=ok and bool(re.search(r'<html[^>]*dir="rtl"',text))
+           secret=bool(re.search(r"-----BEGIN (?:RSA |EC )?PRIVATE KEY-----",text))
+           return {"path":path,"http":status,"locale_ok":ok,"private_key_marker":secret}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:rows=list(pool.map(page,paths))
+          for row in rows:print(json.dumps(row))
+          passed=sum(x["locale_ok"] and not x["private_key_marker"] for x in rows)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+           f.write("passed="+str(passed)+"\ntotal="+str(len(rows))+"\ncommit="+actual+"\nmatch="+str(actual==expected).lower()+"\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+           f.write("Public commit: "+actual+"\n\n"+str(passed)+"/"+str(len(rows))+" public locale checks. Generic PEM scan only; not exhaustive secret acceptance.\n")
           
-      - name: Anonymous assets ${{ steps.assets.outputs.passed }}/${{ steps.assets.outputs.total }}
+      - name: Public pages ${{ steps.probe.outputs.passed }}/${{ steps.probe.outputs.total }} commit=${{ steps.probe.outputs.commit }}
         env:
-          PASSED: ${{ steps.assets.outputs.passed }}
-          TOTAL: ${{ steps.assets.outputs.total }}
-        run: test "$PASSED" = "$TOTAL"
+          PASSED: ${{ steps.probe.outputs.passed }}
+          TOTAL: ${{ steps.probe.outputs.total }}
+          MATCH: ${{ steps.probe.outputs.match }}
+        run: test "$PASSED" = "$TOTAL" && test "$MATCH" = "true"
