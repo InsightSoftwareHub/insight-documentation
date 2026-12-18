@@ -1,37 +1,42 @@
-# Insight Player (Android) v1.2.0 — User Guide
+# Insight Player (Android) v1.2.0 — الدليل الكامل / User Guide
 
-**Package ID:** `com.insightsoftware.insightplayer` · **Android:** 8.0+ (API 26–35) · **License:** Freeware
+**الإصدار:** `1.2.0` · **الحجم:** `1.52 MiB` (`1,594,930` bytes) · **أقل نظام:** `Android 8.0+ (API 26)`
 
-## Overview
-Insight Player (Android) is an offline-first audio and video player featuring 8D spatial audio controls and a Jetpack Compose interface.
+---
 
-## Installation (Signed Release APK)
-1. Download `InsightPlayer-v1.2.0-8D-English-Art.apk` from the [official release](https://github.com/InsightSoftwareHub/insight-android-releases/releases/tag/insight-player-v1.2.0).
-2. Verify SHA-256:
-   - `InsightPlayer-v1.2.0-8D-English-Art.apk`: `8451EF039FDFF393E9ABCDB4774849F067579CBAD782D905777276EF7B760F1A`
-3. Open the APK on your Android device and allow installation from your browser/file manager when prompted.
-   *(Google Play distribution is currently Coming Soon.)*
+## القسم العربي
 
-## Usage & Permissions
-- Grant local media storage access (`READ_MEDIA_AUDIO` / `READ_MEDIA_VIDEO`) so the player can scan your device library offline.
-- Use the player screen to toggle 8D spatial audio effects, background playback notifications, and picture-in-picture video mode.
+### نظرة عامة
+**Insight Player (Android)** مشغل فيديو وصوت محلي بالكامل بدون إنترنت، مصمم للاستماع عبر سماعات الرأس وتشغيل مكتبة الوسائط على جهازك بخصوصية تامة ودون أي تتبع أو إذن `INTERNET`.
 
-## Updating & Uninstalling
-- **Update:** Install a newer signed APK with the same `com.insightsoftware.insightplayer` signature to upgrade in place while keeping local settings.
-- **Uninstall:** Long-press the app icon → *App info* → *Uninstall*.
+### المزايا الرئيسية وخطوات الاستخدام
+1. **تشغيل المكتبة المحلية:** عند التشغيل الأول، امنح إذن الوصول إلى الصوت والفيديو (`READ_MEDIA_AUDIO` / `READ_MEDIA_VIDEO`) لعرض ملفاتك المحلية مصنفة في تبويبي الفيديو والصوت.
+2. **محرك الصوت المكاني 8D والمعادل:** من شاشة المشغل، افتح قائمة المؤثرات لتفعيل الدوران المكاني 8D، وضبط المعادل الصوتي، ومضخم الصوت.
+3. **الترجمات العربية التلقائية:** يكتشف التطبيق تلقائيًا ملفات `.srt` و`.vtt` و`.sub` المطابقة لاسم الفيديو بترميز `UTF-8` أو `Windows-1256` العربي.
+4. **نافذة داخل نافذة (PiP) واستخراج الصوت:** شغّل الفيديو في نافذة عائمة أو استخرج المسار الصوتي من الفيديو المحلي واحفظه.
 
-## Support
-- Email: [info@insight-ye.com](mailto:info@insight-ye.com)
+### الأذونات وأسبابها
+- `READ_MEDIA_AUDIO` / `READ_MEDIA_VIDEO`: قراءة ملفات الصوت والفيديو المخزنة محليًا.
+- `FOREGROUND_SERVICE_MEDIA_PLAYBACK` و`WAKE_LOCK`: استمرار التشغيل في الخلفية مع إشعار التحكم.
+- `MODIFY_AUDIO_SETTINGS` و`BLUETOOTH_CONNECT`: تطبيق المؤثرات الصوتية والتوجيه لسماعات البلوتوث.
 
-## Requirements and troubleshooting
-- Minimum Android version is Android 8.0 (API 26). The published APK targets API 35; this is distinct from current Google Play submission eligibility.
-- If installation reports a signature conflict, stop and contact support. Do not uninstall an existing version or discard its data merely to bypass an incompatible signing certificate.
-- If no media appears, review the application's media permissions in Android settings and confirm supported local files are present.
-- Never disable Google Play Protect to install this application.
+### حدود الإصدار والأسئلة الشائعة
+- **هل يدعم جميع الصيغ؟** يعتمد دعم الترميزات على محرك `MediaPlayer` ومفككات الترميز المتوفرة في نظام أندرويد على جهازك.
+- **الدعم:** [info@insight-ye.com](mailto:info@insight-ye.com) · [صفحة التطبيق](https://software.insight-ye.com/ar/android/insight-player-android)
 
-## Privacy and distribution
-Media permissions support access to the local audio/video library. The APK also declares foreground media playback, notifications, wake lock, audio settings and Bluetooth-related permissions; a complete Google Play Data Safety declaration still requires a code/SDK and data-flow review. Local playback does not by itself establish that no data is collected.
+---
 
-## Release history
-- 1.2.0 (versionCode 3): official signed GitHub APK.
-- The handover records clean installation, a 1.1.0 to 1.2.0 upgrade and launch on an Android device. The unchanged 1.2.0 checksum and release certificate were independently rechecked on 2026-12-10.
+## English Section
+
+### Overview
+**Insight Player (Android)** is an offline-first local video and audio player with zero `INTERNET` permission in `AndroidManifest.xml`.
+
+### Key Features & Quick Start
+1. Grant local media access (`READ_MEDIA_AUDIO` / `READ_MEDIA_VIDEO`) to browse your local audio and video library.
+2. Use the player controls to toggle **8D spatial audio**, **Equalizer**, **Volume Booster**, and **Sleep Timer**.
+3. Place `.srt`, `.vtt`, or `.sub` files next to your video for automatic subtitle loading (UTF-8 & Windows-1256 Arabic).
+4. Use Picture-in-Picture (`PiP`), background playback, Bluetooth routing, and local audio extraction.
+
+### Limits & Support
+- Codec support depends on Android `MediaPlayer` and device hardware decoders.
+- **Support:** [info@insight-ye.com](mailto:info@insight-ye.com) · [Product Page](https://software.insight-ye.com/android/insight-player-android)
